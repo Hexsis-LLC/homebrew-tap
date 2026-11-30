@@ -1,0 +1,40 @@
+# Rendered by the Orc Notes release scripts from packaging/homebrew/orc-notes.rb.in
+# in github.com/Hexsis-LLC/orc-notes. Don't edit it in the tap: change the template.
+cask "orc-notes" do
+  version "0.3.0"
+  sha256 "6aa4e2347676f5f7a236881f990d4331fb0632d5f5211fe2dea495871f78132d"
+
+  url "https://github.com/Hexsis-LLC/orc-notes/releases/download/v#{version}/Orc.Notes_#{version}_universal.app.tar.gz"
+  name "Orc Notes"
+  desc "Local tracker where orchestrator agents keep their commitments"
+  homepage "https://github.com/Hexsis-LLC/orc-notes"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # The app updates itself, and the CLI inside it, with Tauri's updater.
+  auto_updates true
+  depends_on macos: :ventura
+
+  app "Orc Notes.app"
+  binary "#{appdir}/Orc Notes.app/Contents/MacOS/orcnotes"
+
+  zap trash: [
+    "~/Library/Application Support/com.hexsis.orcnotes",
+    "~/Library/Caches/com.hexsis.orcnotes",
+    "~/Library/Saved Application State/com.hexsis.orcnotes.savedState",
+    "~/Library/WebKit/com.hexsis.orcnotes",
+  ]
+
+  caveats <<~EOS
+    Orc Notes isn't signed or notarised by Apple yet, so macOS blocks the app
+    and the orcnotes CLI until you allow it once. Either:
+      1. Open Orc Notes, click Done, then in System Settings > Privacy &
+         Security click Open Anyway (it appears only right after the block),
+         enter your password, and click Open; or
+      2. Run: xattr -dr com.apple.quarantine "#{appdir}/Orc Notes.app"
+    Details: https://github.com/Hexsis-LLC/orc-notes/blob/main/docs/operations/install.md
+  EOS
+end
