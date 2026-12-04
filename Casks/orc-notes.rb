@@ -1,8 +1,8 @@
 # Rendered by the Orc Notes release scripts from packaging/homebrew/orc-notes.rb.in
 # in github.com/Hexsis-LLC/orc-notes. Don't edit it in the tap: change the template.
 cask "orc-notes" do
-  version "0.4.0"
-  sha256 "396ef2d7b149cd52ac7be248dd050cd93cdf12f1c2e3b8f3ab092e2e8a0d11c9"
+  version "0.5.0"
+  sha256 "b91193c4d2181f3c757d7a0fe9b61bd2a2b4ac609ef3b42fe4e4223a457d5052"
 
   url "https://github.com/Hexsis-LLC/orc-notes/releases/download/v#{version}/Orc.Notes_#{version}_universal.app.tar.gz"
   name "Orc Notes"
